@@ -1,6 +1,30 @@
-# Kandao Focus 网络摄像头固件
+# ESP32 Kandao Focus 网络摄像头桥接固件
 
-原生 ESP-IDF 工程，把 `3283:1110` Kandao Focus 接到 ESP32 USB Host，通过热点或路由器访问网页、ONVIF SOAP、WS-Discovery 和 RTSP。第一块测试板为 **Stamp P4 v1.3 + Stamp-AddOn C6 For P4**。源代码与硬件验证状态分开记录，见 [联调结果](docs/validation.md)。这不是 ONVIF 认证产品。
+原生 ESP-IDF 工程，把 **Kandao Focus (`3283:1110`)** USB 电动云台摄像头接到 ESP32 USB Host，无需电脑即可通过热点或局域网路由器提供 **Web 控制台、MJPEG / H.264 实时预览、ONVIF SOAP、WS-Discovery、RTSP、云台控制、AI 跟踪、画面参数调节、USB 软恢复与 OTA 在线升级**。第一块测试板为 **Stamp P4 v1.3 + Stamp-AddOn C6 For P4**。源代码与硬件验证状态分开记录，见 [联调结果](docs/validation.md)。这不是 ONVIF 认证产品。
+
+> **配套手持终端与 AI 控制客户端**：
+> - **CardputerZero 原生控镜应用**：[zhuzhe1983/cp0-KandaoFocus](https://github.com/zhuzhe1983/cp0-KandaoFocus)（自动发现本固件并支持 320×170 实时取景、云台控制、抓拍、模式切换与 Wi-Fi 配网）
+> - **CardputerZero Rakazo AI 客户端**：[zhuzhe1983/cp0-rakazo](https://github.com/zhuzhe1983/cp0-rakazo)（内置独立 Kandao Focus Skill，可直接让 AI 队友通过本固件控制摄像头）
+
+## Web 控制台界面预览
+
+<p align="center">
+  <img src="docs/screenshots/webui-desktop-live.png" width="100%" alt="桌面端主控台：云台控制 + 实时视频预览 + 画面与变焦设置" /><br />
+  <b>桌面端三栏主控台</b>：左侧八向云台/速度/AI 跟踪/USB 恢复 · 中央 16:9 实时预览与全屏 · 右侧编码/分辨率/帧率/变焦与画面参数
+</p>
+
+<table>
+  <tr>
+    <td align="center" width="66%">
+      <img src="docs/screenshots/webui-desktop-mgmt.png" width="100%" alt="Wi-Fi 配网、设备与固件信息、OTA 更新与 Rust/WASM ONVIF 客户端" /><br />
+      <b>Wi-Fi 配网、设备状态、OTA 固件升级与内置 Rust/WASM ONVIF 客户端</b>
+    </td>
+    <td align="center" width="34%">
+      <img src="docs/screenshots/webui-mobile.png" width="100%" alt="移动端自适应单栏触控界面" /><br />
+      <b>移动端顶部固定预览 + 触控云台</b>
+    </td>
+  </tr>
+</table>
 
 ## 接线与供电
 
