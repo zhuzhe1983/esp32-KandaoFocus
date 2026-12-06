@@ -1,0 +1,770 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <title>Focus · 云台控制</title>
+  <style>
+    :root{color-scheme:dark;--bg:#101715;--card:#1a2420;--line:#33443b;--text:#eef4ef;--muted:#aab9ad;--accent:#c6ec93;--danger:#ffb5a7}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,"PingFang SC",sans-serif}main{max-width:1000px;margin:auto;padding:28px 20px 48px}header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:26px}.wordmark{font-size:26px;font-weight:750;letter-spacing:-1px}.wordmark span{font-size:12px;letter-spacing:.14em;color:var(--muted);margin-left:14px}h1{font-size:26px;line-height:1.25;margin:0 0 12px}h2{font-size:17px;letter-spacing:.02em;margin:0 0 14px}p{margin:0 0 14px}.subtle{color:var(--muted);font-size:13px}.tag{border:1px solid var(--line);border-radius:50px;padding:5px 11px;color:var(--muted);font-size:12px}.grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(290px,1fr);gap:18px}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;min-width:0}.full{grid-column:1/-1}.row{display:flex;align-items:center;gap:10px}.between{justify-content:space-between}.wrap{flex-wrap:wrap}label{display:block;color:var(--muted);font-size:13px;margin:14px 0 6px}input,button{font:inherit}input{width:100%;min-width:0;border:1px solid #4a5f50;border-radius:10px;padding:12px;background:#101914;color:var(--text)}input:focus,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}input[type=range]{padding:4px 0;accent-color:var(--accent)}button{min-height:46px;padding:10px 16px;border:1px solid var(--line);border-radius:11px;background:#28372e;color:var(--text);cursor:pointer;font-weight:600}button:hover{background:#354937}button:disabled{opacity:.4;cursor:not-allowed}.primary{background:var(--accent);color:#152512;border-color:var(--accent)}.primary:hover{background:#dcf5bc}.danger{background:#4c2b24;color:var(--danger);border-color:#815047}.danger:hover{background:#63362c}.quiet{background:transparent}.wide{width:100%;margin-top:18px}.message{font-size:13px;min-height:22px;margin-top:12px;color:var(--muted);overflow-wrap:anywhere}.message.error{color:var(--danger)}.preview{position:relative;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;background:#0b100d;border-radius:11px;overflow:hidden}.preview img{width:100%;height:100%;object-fit:contain;display:block}.preview p{padding:24px;text-align:center;max-width:360px;color:var(--muted);font-size:13px}.preview-info{margin-top:12px;min-height:20px}.pad{width:228px;display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:18px auto}.pad button{height:64px;padding:0;font-size:25px;touch-action:none;user-select:none;-webkit-user-select:none}.pad .stop{font-size:13px;color:var(--danger);border-color:#815047;background:#4c2b24}.pad button.held{background:var(--accent);color:#152512}.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}.state{font-size:13px;color:var(--muted);overflow-wrap:anywhere}.state strong{font-weight:600;color:var(--text)}.divider{border:0;border-top:1px solid var(--line);margin:20px 0}.tracking{display:flex;justify-content:space-between;align-items:center;gap:12px}.tracking p{margin:0}.tracking button{white-space:nowrap}.smallprint{font-size:12px;color:var(--muted);margin:22px 0 0}a{color:var(--accent)}[hidden]{display:none!important}@media(max-width:700px){main{padding:20px 14px 32px}header{margin-bottom:18px}.grid{grid-template-columns:1fr}.card{padding:18px}.wordmark span{display:none}.pair{grid-template-columns:1fr;gap:0}.pad{width:246px}.pad button{height:68px}}
+    select{width:100%;min-width:0;font:inherit;border:1px solid #4a5f50;border-radius:10px;padding:12px;background:#101914;color:var(--text)}select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}select:disabled,input:disabled{opacity:.45;cursor:not-allowed}.video-fields{display:grid;grid-template-columns:1.1fr 1fr .8fr;gap:14px}.settings-heading{align-items:flex-start}.settings-heading h2{margin-bottom:8px}.setting-current{padding:10px 13px;background:#121c16;border-radius:9px;color:var(--muted);font-size:13px;margin:14px 0 0;overflow-wrap:anywhere}.image-settings{display:grid;grid-template-columns:1fr 1fr;gap:14px}.image-setting{border:1px solid var(--line);padding:15px;border-radius:12px;min-width:0}.image-setting.zoom-setting{grid-column:1/-1}.image-setting label{margin-top:0}.image-setting output{color:var(--text);font-variant-numeric:tabular-nums}.setting-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}.setting-actions button{min-height:38px;font-size:13px;padding:7px 12px}.setting-range{display:grid;grid-template-columns:42px minmax(0,1fr) 42px;align-items:center;gap:10px}.setting-range button{padding:0;min-height:40px;font-size:22px}.setting-hint{margin:6px 0 0;min-height:20px;font-size:12px;color:var(--muted)}.settings-state{font-size:13px;color:var(--muted);margin:0}.settings-help{max-width:750px}.settings-heading button{flex-shrink:0}@media(max-width:700px){.video-fields{grid-template-columns:1fr 1fr}.video-fields>div:first-child{grid-column:1/-1}.image-settings{grid-template-columns:1fr}.settings-heading{gap:8px}.settings-heading button{padding:8px 10px;font-size:13px}}
+    .camera-advanced{margin-top:18px;border-top:1px solid var(--line);padding-top:16px}.camera-advanced summary{cursor:pointer;font-weight:650;margin-bottom:14px}.device-facts{display:grid;grid-template-columns:1fr 1fr;gap:10px 20px;margin:16px 0}.device-facts div{min-width:0}.device-facts dt{color:var(--muted);font-size:12px}.device-facts dd{margin:3px 0 0;font-size:14px;overflow-wrap:anywhere}.service-address{display:block;margin:6px 0;font-size:12px;overflow-wrap:anywhere;color:var(--muted)}.device-forms{display:grid;grid-template-columns:1fr 1fr;gap:20px}.device-forms form{min-width:0}.checkline{display:flex;align-items:center;gap:8px}.checkline input{width:18px;min-width:18px;height:18px;accent-color:var(--accent)}input[type=file]{font-size:13px;padding:11px}input[type=file]::file-selector-button{font:inherit;color:var(--text);background:#28372e;border:1px solid var(--line);border-radius:7px;padding:7px 10px;margin-right:10px}progress{display:block;width:100%;height:14px;accent-color:var(--accent);margin:7px 0 12px}.ota-progress-label{font-size:12px;color:var(--muted);margin-top:12px}.device-details{border-top:1px solid var(--line);padding-top:15px;margin-top:18px}.device-details summary{cursor:pointer;font-weight:600}.ota-buttons{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}.ota-buttons button{flex:0 1 auto}.section-title{font-size:16px;margin:0 0 10px}@media(max-width:700px){.device-facts{grid-template-columns:1fr 1fr;gap:12px}.device-forms{grid-template-columns:1fr}.device-forms form+form{border-top:1px solid var(--line);padding-top:12px}.ota-buttons button{flex:1 1 auto}}
+
+    /* The camera image stays visible while the settings rail scrolls. */
+    main{max-width:1920px;padding:20px 24px 36px}header{margin-bottom:18px}.dashboard{display:block}.workspace{display:grid;grid-template-columns:224px minmax(0,1fr) 348px;grid-template-areas:"motion preview settings";gap:18px;align-items:start}.utility-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}.utility-grid>.full{grid-column:auto}
+    .preview-panel{grid-area:preview;position:sticky;top:18px;padding:16px}.preview-heading{margin-bottom:12px;gap:10px}.preview-heading h2{margin:0}.preview{aspect-ratio:16/9;max-height:calc(100dvh - 184px);isolation:isolate}.preview>img,.preview>video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}.preview>p{margin:0}.preview-tools{position:absolute;bottom:12px;right:12px;display:flex;gap:8px;z-index:2}.preview-tools select{width:auto;max-width:132px;min-height:40px;padding:6px 9px;background:#111c17eb;border-color:#71827280;font-size:13px;backdrop-filter:blur(8px)}.preview-tools button{min-height:40px;padding:8px 12px;background:#111c17eb;border-color:#71827280;backdrop-filter:blur(8px);font-size:13px;display:inline-flex;align-items:center;justify-content:center;gap:7px}.preview-tools button:hover{background:#334b38}.preview-tools svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;flex-shrink:0}.preview-info{margin-top:10px;gap:6px}.preview-info .subtle{font-size:12px}#previewMessage:empty{display:none}.fullscreen-hint{position:absolute;top:18px;left:18px;color:#d5e3d7;background:#111c17d9;border-radius:8px;padding:7px 11px;font-size:12px;z-index:2;pointer-events:none}
+    .motion-panel{grid-area:motion;position:sticky;top:18px;padding:18px}.motion-panel .pad{width:100%;gap:7px;margin:16px 0}.motion-panel .pad button{height:54px}.motion-panel .tracking{flex-wrap:wrap}.motion-panel .tracking button{width:100%}.motion-panel .subtle{font-size:12px}.motion-panel .divider{margin:16px 0}.motion-panel .message{margin-bottom:0}
+    .settings-panel{grid-area:settings;position:sticky;top:18px;max-height:calc(100dvh - 112px);overflow:auto;overscroll-behavior-y:contain;scrollbar-width:thin;scrollbar-color:#536a59 transparent;padding:18px}.settings-panel .settings-heading{gap:8px}.settings-panel .settings-heading button{font-size:12px;padding:7px 9px;min-height:36px}.settings-panel .video-fields{grid-template-columns:minmax(0,1fr) 85px;gap:0 10px}.settings-panel .video-fields>div:first-child,.settings-panel .video-fields>div:nth-child(2){grid-column:1/-1}.settings-panel .image-settings{grid-template-columns:1fr;gap:12px}.settings-panel .image-setting{padding:12px}.settings-panel .smallprint{font-size:11px}.settings-panel .setting-hint{font-size:11px}.settings-panel .settings-state{font-size:12px}.settings-panel .setting-current{font-size:12px}.settings-panel .image-setting label{gap:8px}.settings-panel .image-setting output{flex-shrink:0}
+    .preview:fullscreen{width:100%;height:100%;max-height:none;aspect-ratio:auto;border-radius:0;background:#050805}.preview:-webkit-full-screen{width:100%;height:100%;max-height:none;aspect-ratio:auto;border-radius:0;background:#050805}.preview.page-fullscreen{position:fixed;inset:0;z-index:1000;width:100vw;height:100dvh;max-height:none;aspect-ratio:auto;border-radius:0;background:#050805}.preview-fullscreen-open{overflow:hidden}.preview-panel.expanded-preview{z-index:1000}.preview:fullscreen .preview-tools,.preview.page-fullscreen .preview-tools{bottom:max(20px,env(safe-area-inset-bottom));right:max(20px,env(safe-area-inset-right))}.preview:fullscreen .preview-tools button,.preview.page-fullscreen .preview-tools button{min-height:46px;padding:10px 16px}
+    @media(max-width:1299px) and (min-width:851px){.workspace{grid-template-columns:minmax(0,1fr) 328px;grid-template-areas:"preview settings" "motion settings";gap:16px}.preview-panel{position:static}.preview{max-height:calc(100dvh - 330px)}.motion-panel{position:static;display:grid;grid-template-columns:174px minmax(0,1fr);column-gap:20px;row-gap:6px}.motion-panel h2{grid-column:1/-1;margin-bottom:0}.motion-panel>p.subtle{display:none}.motion-panel .pad{grid-column:1;grid-row:2/7;margin:4px 0;width:174px}.motion-panel .pad button{height:44px;font-size:22px}.motion-panel .pad .stop{font-size:12px}.motion-panel .divider{display:none}.motion-panel .tracking{grid-column:2;gap:6px;flex-wrap:nowrap}.motion-panel .tracking button{width:auto;min-height:36px;font-size:12px;padding:6px 9px}.motion-panel label{margin:0}.motion-panel .message{grid-column:2;margin-top:0;min-height:0;font-size:11px}.utility-grid{grid-template-columns:1fr 1fr}}
+    @media(max-width:850px){main{padding:16px 12px 28px}header{margin-bottom:14px}.wordmark{font-size:24px}.wordmark span{display:none}.workspace{grid-template-columns:minmax(0,1fr);grid-template-areas:"preview" "motion" "settings";gap:14px}.preview-panel{position:sticky;top:8px;z-index:5;padding:12px;border-radius:14px;box-shadow:0 10px 26px #050b0866}.preview-heading{margin-bottom:9px}.preview-heading h2{font-size:15px}.preview-heading .tag{font-size:11px;padding:3px 8px}.preview{max-height:36dvh}.preview-tools{bottom:8px;right:8px;gap:6px}.preview-tools button{min-height:36px;font-size:12px;padding:6px 9px}.preview-info{margin-top:7px}.preview-info .subtle{font-size:11px}.preview-panel .message{font-size:11px;min-height:0;margin:7px 0 0}.motion-panel{position:static;padding:18px}.motion-panel .pad{width:246px;margin:16px auto}.motion-panel .pad button{height:60px}.motion-panel .tracking{flex-wrap:nowrap}.motion-panel .tracking button{width:auto}.settings-panel{position:static;max-height:none;overflow:visible;padding:18px}.settings-panel .image-settings{grid-template-columns:1fr 1fr}.settings-panel .image-setting.zoom-setting{grid-column:1/-1}.utility-grid{grid-template-columns:minmax(0,1fr);gap:14px;margin-top:14px}.settings-panel :is(button,input,select,summary),.motion-panel button{scroll-margin-top:var(--preview-offset,calc(56.25vw + 120px))}.fullscreen-hint{top:12px;left:12px;right:12px;font-size:11px}.preview-panel.expanded-preview{z-index:1000}}
+    @media(max-width:520px){.settings-panel .image-settings{grid-template-columns:1fr}.preview-info .preview-format-label{display:none}.connection-tag{max-width:175px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
+    .onvif-panel{grid-column:1/-1}.onvif-panel>summary{cursor:pointer;font-size:17px;font-weight:650}.onvif-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:18px}.onvif-actions{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.onvif-actions button{font-size:13px}.onvif-code{display:block;font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere;background:#101914;padding:12px;border-radius:10px;max-height:260px;overflow:auto}.onvif-field{margin:12px 0}.onvif-pad{display:flex;flex-wrap:wrap;gap:8px}.onvif-panel input,.onvif-panel select{scroll-margin-top:var(--preview-offset,20px)}@media(max-width:850px){.onvif-layout{grid-template-columns:1fr;gap:14px}.onvif-actions button{flex:1 1 auto}}
+    .onvif-live-preview{max-height:420px;margin-top:16px}.onvif-live-preview img,.onvif-live-preview video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.onvif-live-preview:fullscreen{max-height:none;width:100%;height:100%;aspect-ratio:auto}
+  </style>
+</head>
+<body>
+<main>
+  <header><div class="wordmark">Focus<span>LOCAL CAMERA CONTROL</span></div><div class="row"><span class="tag" id="connectionTag">本地设备</span></div></header>
+  <div id="dashboard" class="dashboard">
+  <div class="workspace" id="cameraWorkspace">
+    <section class="card preview-panel" id="previewPanel">
+      <div class="row between preview-heading"><h2>实时预览</h2><span class="tag" id="cameraBadge">等待相机</span></div>
+      <div class="preview" id="previewViewport" tabindex="-1" aria-label="相机实时预览">
+        <video id="h264PreviewVideo" autoplay muted playsinline hidden></video><img id="previewImage" alt="Kandao Focus 实时画面" hidden><p id="previewPlaceholder">等待 USB 相机提供 JPEG 画面。</p>
+        <span class="fullscreen-hint" id="fullscreenHint" hidden>按 Esc 或点击右下角按钮退出</span>
+        <div class="preview-tools"><select data-preview-buffer aria-label="预览流畅度" title="流畅优先预留约2–3秒缓冲；低延迟约0.25秒，网络波动时可能卡顿。" hidden><option value="smooth">流畅优先</option><option value="live">低延迟</option></select><button id="togglePreview" class="quiet" type="button">暂停预览</button><button id="fullscreenPreview" class="quiet" type="button" aria-label="全屏预览" aria-pressed="false" title="全屏预览"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg><span id="fullscreenLabel">全屏</span></button></div>
+      </div>
+      <div class="row between wrap preview-info"><span class="subtle" id="frameInfo">尚无视频帧</span><span class="subtle preview-format-label">等比例显示 · 实时预览</span></div>
+      <p class="message" id="previewMessage" role="status"></p>
+    </section>
+    <section class="card motion-panel" id="motionPanel">
+      <h2>云台控制</h2><p class="subtle">按住方向键移动，松开即停止。每次命令均有自动停止时限。</p>
+      <div class="pad" role="group" aria-label="云台方向">
+        <button type="button" data-pan="-1" data-tilt="1" aria-label="左上">↖</button><button type="button" data-pan="0" data-tilt="1" aria-label="向上">↑</button><button type="button" data-pan="1" data-tilt="1" aria-label="右上">↗</button>
+        <button type="button" data-pan="-1" data-tilt="0" aria-label="向左">←</button><button type="button" class="stop" id="stopButton">停止</button><button type="button" data-pan="1" data-tilt="0" aria-label="向右">→</button>
+        <button type="button" data-pan="-1" data-tilt="-1" aria-label="左下">↙</button><button type="button" data-pan="0" data-tilt="-1" aria-label="向下">↓</button><button type="button" data-pan="1" data-tilt="-1" aria-label="右下">↘</button>
+      </div>
+      <label for="speed" class="row between"><span>移动速度</span><span id="speedValue">25%</span></label><input id="speed" type="range" min="10" max="100" step="5" value="25">
+      <hr class="divider"><div class="tracking"><div><p>AI 跟踪</p><span id="trackingState" class="subtle">状态未知</span></div><button id="trackingButton" disabled>读取状态</button></div>
+      <p class="message" id="controlMessage" role="status" aria-live="polite"></p>
+      <hr class="divider"><button id="recoverUsb" type="button">恢复 USB 相机</button><p class="smallprint">重新连接相机数据端口，画面会短暂中断。恢复后不会继续之前的移动。</p><p class="message" id="usbRecoveryMessage" role="status" aria-live="polite"></p>
+    </section>
+    <section class="card settings-panel" id="cameraSettings">
+      <div class="row between settings-heading"><div><h2>画面与变焦</h2><p class="settings-state" id="cameraSettingsState">正在读取相机支持的设置…</p></div><button id="refreshCameraSettings" class="quiet" type="button">刷新设置</button></div>
+      <form id="videoForm">
+        <div class="video-fields"><div><label for="videoCodec">视频编码</label><select id="videoCodec" disabled></select></div><div><label for="videoOrientation">画面方向</label><select id="videoOrientation" disabled></select></div><div><label for="videoResolution">分辨率（宽 × 高）</label><select id="videoResolution" disabled></select></div><div><label for="videoFps">帧率</label><select id="videoFps" disabled></select></div></div>
+        <p class="setting-current" id="videoCurrent">当前视频：尚未读取</p>
+        <p class="setting-hint" id="videoModeHint"></p>
+        <button id="applyVideo" class="primary" type="submit" style="margin-top:14px" disabled>应用视频设置</button>
+        <p class="smallprint settings-help" style="margin-top:12px">只列出相机报告的组合。切换时会停止云台并短暂中断视频，RTSP 客户端可能需要重连；H.264 可直接在网页预览。帧率是相机的协商值；实际刷新速度受 USB 和 Wi-Fi 限制。4K 首帧最多等待 10 秒。</p>
+      </form>
+      <p class="message" id="cameraSettingsMessage" role="status" aria-live="polite"></p>
+      <hr class="divider">
+      <div class="image-settings" id="imageSettings"></div>
+      <details class="camera-advanced" open><summary>对焦、曝光与白平衡</summary><div class="image-settings" id="advancedImageSettings"></div></details>
+      <p class="smallprint settings-help" style="margin-top:12px">变焦直接调整相机输出，不是放大网页预览。数值采用相机报告的范围；设备未提供或尚未确认可写的项目会保持禁用。相机重连后请重新确认画面设置。</p>
+    </section>
+  </div>
+  <div class="utility-grid">
+    <section class="card" id="networkPanel">
+      <div class="row between wrap"><h2>网络连接</h2><button id="scanButton" class="quiet">扫描 Wi-Fi</button></div>
+      <div class="pair"><p class="state" id="apState">设备热点：读取中</p><p class="state" id="staState">局域网：读取中</p></div>
+      <form id="wifiForm"><div class="pair"><div><label for="wifiSsid">Wi-Fi 名称</label><input id="wifiSsid" list="wifiNetworks" autocomplete="off" maxlength="32" required placeholder="扫描或输入网络名称"><datalist id="wifiNetworks"></datalist></div><div><label for="wifiPassword">Wi-Fi 密码</label><input id="wifiPassword" type="password" autocomplete="off" maxlength="63" placeholder="开放网络可留空"></div></div><button id="wifiButton" class="primary" type="submit" style="margin-top:18px">保存并连接</button></form>
+      <p class="message" id="networkMessage" role="status" aria-live="polite"></p>
+      <p class="smallprint">设备热点在连接路由器后仍保留。路由器不可用或密码错误时，可继续通过热点修改设置。</p>
+    </section>
+    <section class="card" id="devicePanel">
+      <div class="row between settings-heading"><div><h2>设备与固件</h2><p class="settings-state" id="deviceInfoState">正在读取设备信息…</p></div><button id="refreshDeviceInfo" class="quiet" type="button">刷新信息</button></div>
+      <dl class="device-facts">
+        <div><dt>运行版本</dt><dd id="deviceVersion">未提供</dd></div><div><dt>固件板型</dt><dd id="deviceProfile">未提供</dd></div>
+        <div><dt>局域网地址</dt><dd id="deviceLanIp">未连接</dd></div><div><dt>设备热点地址</dt><dd id="deviceApIp">未提供</dd></div>
+        <div><dt>USB Host 接口</dt><dd id="deviceUsbHost">未提供</dd></div><div><dt>绝对角度反馈</dt><dd id="devicePositionFeedback">未提供</dd></div>
+        <div><dt>运行分区 / 下次启动</dt><dd id="devicePartitions">未提供</dd></div><div><dt>启动检查</dt><dd id="deviceBootCheck">未提供</dd></div>
+        <div><dt>设备时间（UTC）</dt><dd id="deviceUtc">尚未确认</dd></div><div><dt>NTP 同步</dt><dd id="deviceNtpState">未提供</dd></div>
+      </dl>
+      <span class="service-address" id="deviceOnvifAddress"></span><span class="service-address" id="deviceRtspAddress"></span>
+      <details class="device-details"><summary>设备名称与时间同步</summary>
+        <div class="device-forms">
+          <form id="hostnameForm"><label for="deviceHostname">设备名称</label><input id="deviceHostname" autocomplete="off" spellcheck="false" maxlength="32" required disabled placeholder="例如 focus-studio"><button id="saveHostname" type="submit" class="quiet" style="margin-top:12px" disabled>保存设备名称</button><p class="smallprint" style="margin-top:10px">1–32 个英文字母、数字或连字符，首尾为字母或数字。</p></form>
+          <form id="ntpForm"><label class="checkline"><input id="ntpEnabled" type="checkbox" disabled>自动同步时间（NTP）</label><label for="ntpServer">NTP 服务器</label><input id="ntpServer" autocomplete="off" spellcheck="false" maxlength="253" disabled placeholder="例如 pool.ntp.org"><button id="saveNtp" type="submit" class="quiet" style="margin-top:12px" disabled>保存时间同步设置</button><p class="smallprint" style="margin-top:10px">填写域名或 IPv4 地址，不带网址前缀或端口。设备使用 UTC 时间。</p></form>
+        </div><p class="message" id="deviceSettingsMessage" role="status" aria-live="polite"></p>
+      </details>
+      <hr class="divider"><h3 class="section-title">在线更新固件</h3>
+      <p class="settings-state" id="otaAvailability">正在读取更新能力…</p>
+      <form id="otaForm"><label for="firmwareFile">应用固件（kandao_bridge.bin）</label><input id="firmwareFile" type="file" accept=".bin,application/octet-stream" disabled><p class="setting-hint" id="firmwareFileInfo">请选择与本设备板型一致的应用固件，不上传 ZIP、bootloader 或整片备份。</p>
+        <p class="ota-progress-label" id="otaUploadLabel">发送到设备：尚未开始</p><progress id="otaUploadProgress" value="0" max="100" aria-label="固件发送进度"></progress>
+        <p class="ota-progress-label" id="otaDeviceLabel">设备更新状态：尚未读取</p><progress id="otaDeviceProgress" value="0" max="100" aria-label="设备接收与校验进度"></progress>
+        <div class="ota-buttons"><button id="uploadFirmware" type="submit" class="primary" disabled>上传并更新</button><button id="cancelFirmwareUpload" type="button" class="quiet" disabled>取消上传</button><button id="rebootDevice" type="button" class="quiet" disabled>重启设备</button></div>
+      </form>
+      <p class="message" id="otaMessage" role="status" aria-live="polite"></p><p class="smallprint">校验通过后会自动重启，保留 Wi-Fi 配置。网页恢复后还会核对运行版本、启动分区和设备自检；发送到 100% 不代表更新完成。首次安装带在线更新功能的版本仍需 USB 烧录。</p>
+    </section>
+    <details class="card onvif-panel" id="onvifClientPanel">
+      <summary>ONVIF 客户端 · Rust / WASM</summary>
+      <p class="settings-state" id="onvifEngine" style="margin-top:14px">尚未连接 · 连接后读取本机 ONVIF 配置并预览</p>
+      <div class="onvif-actions"><button id="onvifConnect" type="button" class="primary">连接本机 ONVIF</button><button id="onvifRefresh" type="button" disabled>刷新媒体配置</button></div>
+      <p class="message" id="onvifMessage" role="status" aria-live="polite"></p>
+      <div class="preview onvif-live-preview" id="onvifPreviewViewport"><video id="onvifPreviewVideo" autoplay muted playsinline hidden></video><img id="onvifPreviewImage" alt="ONVIF 相机实时预览" hidden><p id="onvifPreviewPlaceholder">连接本机 ONVIF 后自动开始预览。</p><div class="preview-tools"><select data-preview-buffer aria-label="预览流畅度" title="流畅优先预留约2–3秒缓冲；低延迟约0.25秒，网络波动时可能卡顿。" hidden><option value="smooth">流畅优先</option><option value="live">低延迟</option></select><button type="button" id="onvifTogglePreview" disabled>暂停预览</button><button type="button" id="onvifFullscreenPreview">全屏</button></div></div><p class="message" id="onvifPreviewMessage" role="status"></p>
+      <div class="onvif-layout">
+        <div>
+          <h3 class="section-title">设备与媒体</h3><dl class="device-facts" id="onvifDeviceFacts"></dl>
+          <label for="onvifProfiles">ONVIF 媒体配置</label><select id="onvifProfiles" disabled></select>
+          <div class="onvif-actions"><button id="onvifStream" type="button" disabled>获取 RTSP 地址</button><button id="onvifSnapshot" type="button" disabled>获取快照地址</button><button id="onvifImaging" type="button" disabled>读取画面参数</button><button id="onvifStatus" type="button" disabled>读取云台状态</button></div>
+          <label>RTSP 地址</label><code class="onvif-code" id="onvifStreamUri">尚未读取</code><label>快照地址</label><code class="onvif-code" id="onvifSnapshotUri">尚未读取</code>
+          <p class="smallprint">ONVIF 提供配置、控制和媒体地址；此处直接预览本机相机的 JPEG／H.264 实时画面，也可用 RTSP 地址连接其他播放器。</p>
+        </div>
+        <div>
+          <h3 class="section-title">ONVIF 视频配置</h3><p class="setting-current" id="onvifVideoCurrent">尚未读取</p>
+          <form id="onvifVideoForm"><label for="onvifVideoOrientation">画面方向</label><select id="onvifVideoOrientation" disabled></select><label for="onvifVideoSize">分辨率（宽 × 高）</label><select id="onvifVideoSize" disabled></select><label for="onvifVideoFps">帧率</label><input id="onvifVideoFps" type="number" min="1" max="120" step="1" disabled><p class="setting-hint" id="onvifVideoHint"></p><button id="onvifApplyVideo" type="submit" style="margin-top:12px" disabled>通过 ONVIF 应用并保存</button></form>
+          <hr class="divider"><h3 class="section-title">ONVIF 云台短转</h3><p class="subtle">每次低速转动 150 ms，随后发送 Stop。</p>
+          <div class="onvif-pad"><button type="button" data-onvif-pan="-1" data-onvif-tilt="0" disabled>左转</button><button type="button" data-onvif-pan="1" data-onvif-tilt="0" disabled>右转</button><button type="button" data-onvif-pan="0" data-onvif-tilt="1" disabled>上抬</button><button type="button" data-onvif-pan="0" data-onvif-tilt="-1" disabled>低头</button><button type="button" class="danger" id="onvifStop" disabled>ONVIF 停止</button></div>
+        </div>
+      </div>
+      <details style="margin-top:20px"><summary>查看本次 SOAP 请求与响应</summary><pre class="onvif-code" id="onvifTrace">尚无 SOAP 交换记录</pre></details>
+      <details style="margin-top:12px"><summary>ONVIF 服务地址</summary><pre class="onvif-code" id="onvifServices">尚未读取</pre></details>
+    </details>
+  </div>
+  </div>
+  <p class="smallprint">网页直接访问 · ONVIF / RTSP：账号 admin，固定密码 12345678</p>
+</main>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+let current = null, tracking = null, active = null, generation = 0, moving = false;
+let previewEnabled = true, previewBusy = false, imageUrl = '', statusBusy = false, previewGeneration = 0;
+let cameraOptions = null, cameraOptionsRequest = null, cameraOptionsSupported = null, settingsBusy = false;
+let videoDirty = false, modesSignature = '', settingsSignature = '';
+let otaInfo = null, otaSupported = null, otaStatusRequest = null, otaUploading = false, otaRebooting = false, otaXhr = null, otaCancelled = false;
+let deviceInfo = null, deviceSupported = null, deviceStatusRequest = null, deviceBusy = false, hostnameDirty = false, ntpDirty = false;
+let wifiConfigBusy = false, wifiScanBusy = false, usbRecoveryRequest = false;
+const settingRows = new Map();
+const settingLabels = {zoom:'相机变焦', brightness:'亮度', contrast:'对比度', saturation:'饱和度', sharpness:'锐度',autofocus:'自动对焦',focus:'手动对焦',exposure_mode:'曝光模式',exposure:'曝光时间',white_balance_auto:'自动白平衡',white_balance:'白平衡色温',hue:'色调',power_line:'抗闪烁'};
+const directionButtons = [...document.querySelectorAll('[data-pan]')];
+function note(id, text = '', error = false) { $(id).textContent = text; $(id).classList.toggle('error', error); }
+async function api(path, {method = 'GET', body, timeout = 5000, keepalive = false, headers: extraHeaders = {}} = {}) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeout);
+  const headers = {...extraHeaders};
+  if (body !== undefined) headers['Content-Type'] = 'application/json';
+  try {
+    const response = await fetch(path, {method, headers, body: body === undefined ? undefined : JSON.stringify(body), cache: 'no-store', signal: controller.signal, keepalive});
+    if (!response.ok) { let detail = ''; try { detail = (await response.json()).error; } catch (_) {} const error = new Error(detail || `设备暂时不可用 (${response.status})`); error.status = response.status; throw error; }
+    return response;
+  } catch (error) { if (error.name === 'AbortError') throw new Error('连接超时，请检查设备网络'); throw error; }
+  finally { clearTimeout(timer); }
+}
+function clearPreview() { ++previewGeneration; if (imageUrl) URL.revokeObjectURL(imageUrl); imageUrl = ''; $('previewImage').hidden = true; $('previewImage').removeAttribute('src'); $('previewPlaceholder').hidden = false; }
+function renderStatus(data) {
+  current = data;
+  $('connectionTag').textContent = '已连接本地设备';
+  const camera = data.camera || {}, network = data.network || {};
+  const codec = String(camera.codec || '').toLowerCase();
+  const isH264 = codec === '2' || codec.includes('264');
+  document.querySelectorAll('[data-preview-buffer]').forEach(select=>select.hidden=!isH264);
+  $('cameraBadge').textContent = camera.connected ? (camera.streaming ? '相机在线' : '等待视频') : '未连接相机';
+  $('frameInfo').textContent = camera.connected ? `${camera.width || '—'} × ${camera.height || '—'} · ${isH264 ? 'H.264' : 'JPEG'}${camera.fps ? ' · ' + camera.fps + ' fps' : ''}` : '请连接 Kandao Focus USB 相机';
+  if (isH264) { clearPreview(); updateH264Preview(); }
+  else if (!camera.connected) {
+    stopH264Preview();
+    clearPreview();
+    const usb=camera.usb;
+    if(camera.last_error==='ESP_ERR_TIMEOUT') {
+      const phase=usb?.operation==='standard_control' ? `${usb.request===1?'设置':'读取'}${settingLabels[usb.parameter] || '画面参数'}${usb.request===1?'':usb.request===129?'当前值':'能力'}` : usb?.operation==='tracking' ? '读取相机跟踪状态' : usb?.operation==='ptz_stop' ? '发送云台停止命令' : 'USB 控制';
+      $('cameraBadge').textContent='USB 控制超时';
+      $('previewPlaceholder').textContent=`${phase}时超时，视频尚未就绪。请点击“恢复 USB 相机”尝试重新连接。`;
+      $('frameInfo').textContent=usb?.detected ? 'USB 相机已枚举 · 控制未就绪' : '相机控制未就绪';
+    } else $('previewPlaceholder').textContent='等待 USB 相机连接。';
+  }
+  else { stopH264Preview(); $('previewPlaceholder').textContent = '等待 USB 相机提供 JPEG 画面。'; }
+  const value = camera.tracking_enabled ?? camera.tracking;
+  tracking = typeof value === 'boolean' ? value : null;
+  $('trackingState').textContent = tracking === null ? '尚未读取到跟踪状态' : tracking ? '已开启 · 关闭后可手动移动' : '已关闭';
+  $('trackingButton').textContent = tracking === null ? '开启跟踪' : tracking ? '关闭跟踪' : '开启跟踪';
+  $('trackingButton').disabled = !camera.connected || camera.control_ready === false || settingsLocked();
+  directionButtons.forEach(button => { button.disabled = !camera.connected || camera.control_ready === false || tracking === true || settingsLocked(); });
+  if (active && (!camera.connected || tracking === true || settingsLocked())) release();
+  $('apState').textContent = network.ready ? `设备热点：${network.ap_ssid || 'Focus'} · ${network.ap_ip || '192.168.4.1'}` : '设备热点：等待 Wi-Fi 协处理器就绪';
+  $('staState').textContent = network.sta_connected ? `局域网：${network.sta_ssid} · ${network.sta_ip}` : network.sta_connecting ? `局域网：正在连接 ${network.sta_ssid || ''}` : network.sta_configured ? `局域网：${network.sta_ssid || ''} 未连接，可通过热点重新设置` : '局域网：尚未配置';
+  renderDeviceFacts();updateSettingsAvailability();updateDeviceAvailability();
+  window.dispatchEvent(new CustomEvent('focus-camera-status',{detail:camera}));
+}
+async function loadStatus() {
+  if (statusBusy || document.hidden) return;
+  statusBusy = true;
+  try { renderStatus(await (await api('/api/status')).json()); }
+  catch (error) { $('connectionTag').textContent = otaRebooting ? '设备重启中' : '连接中断'; if(!otaRebooting)note('controlMessage', error.message, true); release(); }
+  finally { statusBusy = false; }
+}
+async function stop(keepalive = false) { try { await api('/api/stop', {method: 'POST', timeout: 2500, keepalive}); return true; } catch (error) { note('controlMessage', error.message, true); return false; } }
+function release() {
+  const wasActive = active !== null;
+  active = null; ++generation; directionButtons.forEach(button => button.classList.remove('held'));
+  if (wasActive) void stop(document.hidden).then(ok => { if (ok) note('controlMessage', '已发送停止命令'); });
+}
+async function pump() {
+  if (!active || moving || document.hidden) return;
+  const command = active, epoch = generation, speed = Number($('speed').value) / 100;
+  moving = true;
+  try { await api('/api/ptz', {method: 'POST', body: {pan: command.pan * speed, tilt: command.tilt * speed, duration_ms: 300}, timeout: 2000}); note('controlMessage', '移动命令已发送 · 松开停止'); }
+  catch (error) { release(); note('controlMessage', error.message, true); }
+  finally { moving = false; if (epoch !== generation && await stop(document.hidden)) note('controlMessage', '已发送停止命令'); }
+}
+directionButtons.forEach(button => {
+  button.addEventListener('pointerdown', event => {
+    if (button.disabled || active) return;
+    event.preventDefault(); button.setPointerCapture(event.pointerId); ++generation;
+    active = {pan: Number(button.dataset.pan), tilt: Number(button.dataset.tilt)}; button.classList.add('held'); void pump();
+  });
+  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(name => button.addEventListener(name, release));
+  button.addEventListener('keydown', event => { if (!event.repeat && (event.key === ' ' || event.key === 'Enter') && !button.disabled) { event.preventDefault(); ++generation; active = {pan: Number(button.dataset.pan), tilt: Number(button.dataset.tilt)}; button.classList.add('held'); void pump(); } });
+  button.addEventListener('keyup', event => { if (event.key === ' ' || event.key === 'Enter') { event.preventDefault(); release(); } });
+});
+$('stopButton').addEventListener('click', () => { release(); void stop().then(ok => { if (ok) note('controlMessage', '已发送停止命令'); }); });
+$('speed').addEventListener('input', () => { $('speedValue').textContent = $('speed').value + '%'; });
+$('trackingButton').addEventListener('click', async () => {
+  release(); $('trackingButton').disabled = true;
+  try { if (!await stop()) return; await api('/api/tracking', {method: 'POST', body: {enabled: tracking !== true}}); note('controlMessage', '跟踪命令已发送，正在读取状态'); await loadStatus(); }
+  catch (error) { note('controlMessage', error.message, true); }
+  finally { $('trackingButton').disabled = !(current && current.camera && current.camera.connected) || current?.camera?.control_ready === false || settingsLocked(); }
+});
+function otaLocked() { return otaUploading || otaRebooting || otaInfo?.busy === true || otaInfo?.reboot_required === true; }
+function settingsLocked() { return settingsBusy || deviceBusy || window.focusOnvifBusy === true || usbRecoveryRequest || current?.camera?.usb?.recovering === true || current?.camera?.usb?.isolated === true || otaLocked() || cameraOptions?.video?.pending === true || cameraOptions?.control_pending === true; }
+function validControl(control) {
+  return control?.ready === true && Number.isSafeInteger(control.min) && Number.isSafeInteger(control.max) && control.min <= control.max && Number.isSafeInteger(control.step) && control.step > 0 && validControlValue(control,control.value);
+}
+function controlChoices(control) { return (Array.isArray(control?.choices) ? control.choices : []).filter(choice => Number.isSafeInteger(choice.value) && choice.value >= control.min && choice.value <= control.max && typeof choice.label === 'string'); }
+function enumControl(control) { return control?.kind === 'bool' || control?.kind === 'enum'; }
+function validControlValue(control, value) { return Number.isSafeInteger(value) && value >= control.min && value <= control.max && (enumControl(control) ? controlChoices(control).some(choice => choice.value === value) : (value - control.min) % control.step === 0); }
+function writableControl(control) { return validControl(control) && (control.writable ?? control.ready) === true && !control.blocked_by; }
+function controlValueText(control,value) { return enumControl(control) ? controlChoices(control).find(choice => choice.value === value)?.label || String(value) : String(value)+(control?.unit === 'K' ? ' K' : ''); }
+function cameraModes() {
+  return (Array.isArray(cameraOptions?.video?.modes) ? cameraOptions.video.modes : []).filter(mode => Number.isSafeInteger(mode.id) && mode.id >= 0 && Number.isSafeInteger(mode.width) && mode.width > 0 && Number.isSafeInteger(mode.height) && mode.height > 0 && Number.isFinite(mode.fps) && mode.fps > 0 && ['MJPEG','H264'].includes(mode.codec));
+}
+function fpsText(fps) { return `${Number(fps.toFixed(3))} fps`; }
+function modeText(mode) { return mode ? `${mode.width} × ${mode.height} · ${mode.codec === 'H264' ? 'H.264' : 'JPEG'} · ${fpsText(mode.fps)}` : '尚未开始取流'; }
+function orientationOf(mode) { return mode.width > mode.height ? 'landscape' : mode.height > mode.width ? 'portrait' : 'square'; }
+function selectedVideoMode() {
+  return cameraModes().find(mode => mode.codec === $('videoCodec').value && orientationOf(mode) === $('videoOrientation').value && `${mode.width}x${mode.height}` === $('videoResolution').value && String(mode.fps) === $('videoFps').value);
+}
+function selectItems(select, items, preferred) {
+  select.replaceChildren();
+  for (const item of items) { const option = document.createElement('option'); option.value = String(item.value); option.textContent = item.label; select.appendChild(option); }
+  if (items.some(item => String(item.value) === String(preferred))) select.value = String(preferred);
+}
+function renderVideoSelectors(reset = false) {
+  const modes = cameraModes(), actual = modes.find(mode => mode.id === cameraOptions?.video?.selected);
+  const preferredCodec = reset ? actual?.codec : $('videoCodec').value;
+  selectItems($('videoCodec'), [...new Set(modes.map(mode => mode.codec))].map(codec => ({value:codec,label:codec === 'H264' ? 'H.264' : 'JPEG'})), preferredCodec);
+  const codecModes = modes.filter(mode => mode.codec === $('videoCodec').value);
+  const orientationLabels = {landscape:'横屏',portrait:'竖屏',square:'方形'};
+  const preferredOrientation = reset && actual ? orientationOf(actual) : $('videoOrientation').value;
+  selectItems($('videoOrientation'), Object.entries(orientationLabels).filter(([value]) => codecModes.some(mode => orientationOf(mode) === value)).map(([value,label]) => ({value,label})), preferredOrientation);
+  const orientedModes = codecModes.filter(mode => orientationOf(mode) === $('videoOrientation').value), sizes = new Map();
+  for (const mode of [...orientedModes].sort((a,b) => b.width*b.height-a.width*a.height || b.width-a.width)) sizes.set(`${mode.width}x${mode.height}`, `${mode.width} × ${mode.height}${Math.max(mode.width,mode.height) >= 3840 ? ' · 4K' : ''}`);
+  let preferredSize = reset && actual ? `${actual.width}x${actual.height}` : $('videoResolution').value;
+  // Switching orientation keeps a comparable size rather than jumping to 4K.
+  if (!sizes.has(preferredSize) && orientedModes.length) {
+    const [w,h] = preferredSize.split('x').map(Number), area = w*h || (actual ? actual.width*actual.height : 0);
+    const nearest = [...orientedModes].sort((a,b) => Math.abs(a.width*a.height-area)-Math.abs(b.width*b.height-area))[0];
+    preferredSize = `${nearest.width}x${nearest.height}`;
+  }
+  selectItems($('videoResolution'), [...sizes].map(([value,label]) => ({value,label})), preferredSize);
+  const sizeModes = orientedModes.filter(mode => `${mode.width}x${mode.height}` === $('videoResolution').value);
+  const preferredFps = reset ? actual?.fps : $('videoFps').value;
+  selectItems($('videoFps'), [...new Set(sizeModes.map(mode => mode.fps))].sort((a,b)=>a-b).map(fps => ({value:fps,label:fpsText(fps)})), preferredFps);
+  updateSettingsAvailability();
+}
+function createSettingRow(id, label) {
+  const row = document.createElement('div'); row.className = `image-setting${id === 'zoom' ? ' zoom-setting' : ''}`;
+  const title = document.createElement('label'); title.htmlFor = `setting-${id}`; title.className = 'row between';
+  const name = document.createElement('span'); name.textContent = label;
+  const output = document.createElement('output'); output.htmlFor = `setting-${id}`; output.id = `setting-${id}-value`; output.textContent = '—';
+  title.append(name,output);
+  const range = document.createElement('input'); range.type = 'range'; range.id = `setting-${id}`; range.disabled = true; range.setAttribute('aria-label', label);
+  const hint = document.createElement('p'); hint.className = 'setting-hint'; hint.id = `setting-${id}-hint`; hint.textContent = '等待相机报告可用范围'; range.setAttribute('aria-describedby',hint.id);
+  const apply = document.createElement('button'); apply.type = 'button'; apply.id = `apply-${id}`; apply.textContent = '应用'; apply.disabled = true;
+  const restore = document.createElement('button'); restore.type = 'button'; restore.id = `default-${id}`; restore.className = 'quiet'; restore.textContent = '恢复默认'; restore.disabled = true;
+  const actions = document.createElement('div'); actions.className = 'setting-actions'; actions.append(apply,restore);
+  const entry = {row,range,output,hint,apply,restore,control:null,dirty:false,choicesSignature:''};
+  bindSettingInput(entry);
+  apply.addEventListener('click', () => void applyCameraControl(id,Number(entry.range.value)));
+  restore.addEventListener('click', () => void applyCameraControl(id,entry.control?.default));
+  row.append(title);
+  if (id === 'zoom') {
+    const controls = document.createElement('div'); controls.className = 'setting-range';
+    const minus = document.createElement('button'), plus = document.createElement('button');
+    minus.type = plus.type = 'button'; minus.textContent = '−'; plus.textContent = '+'; minus.id = 'zoomOut'; plus.id = 'zoomIn';
+    minus.setAttribute('aria-label','缩小相机画面'); plus.setAttribute('aria-label','放大相机画面'); minus.disabled = plus.disabled = true;
+    minus.addEventListener('click', () => void applyCameraControl(id,entry.control.value - entry.control.step));
+    plus.addEventListener('click', () => void applyCameraControl(id,entry.control.value + entry.control.step));
+    controls.append(minus,range,plus); row.append(controls); entry.minus = minus; entry.plus = plus;
+  } else row.append(range);
+  row.append(hint,actions); $(['zoom','brightness','contrast','saturation','sharpness'].includes(id) ? 'imageSettings' : 'advancedImageSettings').appendChild(row); settingRows.set(id,entry);
+}
+function bindSettingInput(entry) {
+  entry.range.addEventListener(entry.range.tagName === 'SELECT' ? 'change' : 'input',() => { entry.dirty = true; entry.output.textContent = `${controlValueText(entry.control,Number(entry.range.value))} · 待应用`; updateSettingsAvailability(); });
+}
+function configureSettingInput(entry,control) {
+  const useSelect = enumControl(control);
+  if ((entry.range.tagName === 'SELECT') !== useSelect) {
+    const next = document.createElement(useSelect ? 'select' : 'input');
+    if (!useSelect) next.type = 'range';
+    next.id = entry.range.id; next.disabled = true; next.setAttribute('aria-label',entry.range.getAttribute('aria-label'));next.setAttribute('aria-describedby',entry.hint.id);
+    entry.range.replaceWith(next);entry.range=next;entry.choicesSignature='';bindSettingInput(entry);
+  }
+  if (useSelect) {
+    const choices=controlChoices(control),signature=JSON.stringify(choices);
+    if(signature!==entry.choicesSignature){const preferred=entry.dirty ? entry.range.value : control.value;selectItems(entry.range,choices.map(choice=>({value:choice.value,label:choice.label})),preferred);entry.choicesSignature=signature;}
+  } else {entry.range.min=control.min;entry.range.max=control.max;entry.range.step=control.step;}
+}
+for (const [id,label] of Object.entries(settingLabels)) createSettingRow(id,label);
+function renderCameraOptions(data) {
+  const previousEpoch = cameraOptions?.epoch;
+  cameraOptions = data; cameraOptionsSupported = true;
+  const newEpoch = previousEpoch !== data.epoch;
+  if (newEpoch) { videoDirty = false; for (const entry of settingRows.values()) entry.dirty = false; }
+  const modes = cameraModes(), video = data.video || {};
+  const signature = JSON.stringify([data.epoch,modes]);
+  if (signature !== modesSignature || !videoDirty) { modesSignature = signature; renderVideoSelectors(newEpoch || !videoDirty); }
+  $('videoCurrent').textContent = `当前视频：${modeText(modes.find(mode => mode.id === video.selected))}${video.pending ? ' · 正在切换' : ''}`;
+  $('cameraSettingsState').textContent = (modes.length ? `${modes.length} 个相机视频组合 · 参数以设备回读为准` : current?.camera?.connected ? '正在读取相机视频格式和控制能力' : '连接相机后显示可用的视频格式和控制') + (cameraOptions?.probe_enabled === false ? ' · 兼容恢复：画面参数探测已暂停' : '');
+  const controlSignature = JSON.stringify([data.epoch,data.controls]);
+  if (settingsSignature !== controlSignature) {
+    settingsSignature = controlSignature;
+    for (const [id,entry] of settingRows) {
+      const control = (Array.isArray(data.controls) ? data.controls : []).find(item => item.id === id);
+      entry.control = control || null;
+      if (validControl(control)) {
+        configureSettingInput(entry,control);
+        if (!entry.dirty || settingsBusy) { entry.range.value = control.value; entry.output.textContent = controlValueText(control,control.value); entry.dirty = false; }
+        entry.hint.textContent = control.blocked_by ? `当前由${settingLabels[control.blocked_by] || '自动模式'}控制，确认切换模式后可手动调整。` : enumControl(control) ? `相机当前值：${controlValueText(control,control.value)}${writableControl(control) ? '' : ' · 当前不可调整'}` : `相机值 ${control.value} · 范围 ${control.min}–${control.max} · 步长 ${control.step}${control.unit ? ' · 单位 '+control.unit : ''}${writableControl(control) ? '' : ' · 当前不可调整'}`;
+      } else { entry.dirty = false; entry.output.textContent = '不可用'; if(entry.range.tagName==='SELECT'){entry.range.replaceChildren();entry.choicesSignature='';}entry.hint.textContent = control ? '相机尚未确认此项目的有效范围或当前值' : '相机尚未报告此项控制'; }
+    }
+  }
+  updateSettingsAvailability();
+}
+function updateSettingsAvailability() {
+  $('recoverUsb').disabled = usbRecoveryRequest || current?.camera?.usb?.recovering === true || settingsBusy || deviceBusy || otaLocked() || cameraOptions?.video?.pending === true || cameraOptions?.control_pending === true;
+  $('recoverUsb').textContent = usbRecoveryRequest || current?.camera?.usb?.recovering === true ? '正在恢复 USB…' : '恢复 USB 相机';
+  if(settingsLocked() && active)release();
+  const connected = current?.camera?.connected === true, locked = settingsLocked(), modes = cameraModes();
+  const canVideo = connected && cameraOptionsSupported === true && modes.length > 0 && !locked;
+  for (const id of ['videoCodec','videoOrientation','videoResolution','videoFps']) $(id).disabled = !canVideo;
+  const candidate = selectedVideoMode();
+  $('applyVideo').disabled = !canVideo || !candidate || candidate.id === cameraOptions?.video?.selected;
+  const recoveryHint = '失败时尝试恢复原模式；恢复失败可点击“恢复 USB 相机”。';
+  $('videoModeHint').textContent = (candidate?.codec === 'MJPEG' && (candidate.width > 2040 || candidate.height > 2040) ? '此 JPEG 分辨率暂不支持 RTSP，可尝试网页快照。' : candidate?.codec === 'H264' ? 'H.264 使用网页视频预览，RTSP 客户端也可同时查看。' : '切换成功以相机确认和首帧为准。') + recoveryHint;
+  $('refreshCameraSettings').disabled = settingsLocked() || cameraOptionsRequest !== null;
+  for (const entry of settingRows.values()) {
+    const control = entry.control, enabled = connected && cameraOptionsSupported === true && writableControl(control) && !locked;
+    entry.range.disabled = !enabled;
+    entry.apply.disabled = !enabled || !entry.dirty || !validControlValue(control,Number(entry.range.value));
+    entry.restore.disabled = !enabled || !validControlValue(control,control.default) || control.default === control.value;
+    if (entry.minus) { entry.minus.disabled = !enabled || control.value - control.step < control.min; entry.plus.disabled = !enabled || control.value + control.step > control.max; }
+  }
+  if (current?.camera) {
+    $('trackingButton').disabled = !connected || current.camera.control_ready === false || locked;
+    directionButtons.forEach(button => { button.disabled = !connected || current.camera.control_ready === false || tracking === true || locked; });
+  }
+  updateDeviceAvailability();
+}
+async function loadCameraOptions(force = false) {
+  if (cameraOptionsSupported === false && !force || (settingsBusy || otaLocked()) && !force || document.hidden && !settingsBusy) return null;
+  if (cameraOptionsRequest) return cameraOptionsRequest;
+  cameraOptionsRequest = (async () => {
+    try {
+      const data = await (await api('/api/camera/options')).json();
+      if (!Number.isSafeInteger(data.epoch) || data.epoch < 0 || !data.video || !Array.isArray(data.video.modes) || !Array.isArray(data.controls)) throw new Error('设备返回了无效的相机设置');
+      renderCameraOptions(data); return data;
+    } catch (error) {
+      if (error.status === 404 || error.status === 405) { cameraOptionsSupported = false; cameraOptions = null; for(const entry of settingRows.values()){entry.control=null;entry.output.textContent='不可用';if(entry.range.tagName==='SELECT'){entry.range.replaceChildren();entry.choicesSignature='';}}$('cameraSettingsState').textContent = '此固件尚未提供画面设置，请升级设备固件；方向控制和配网仍可使用。'; }
+      else note('cameraSettingsMessage',error.message,true);
+      return null;
+    } finally { cameraOptionsRequest = null; updateSettingsAvailability(); }
+  })();
+  updateSettingsAvailability(); return cameraOptionsRequest;
+}
+async function quiesceForSettings() {
+  release();
+  const until = Date.now() + 3000;
+  while (moving && Date.now() < until) await new Promise(resolve => setTimeout(resolve,25));
+  if (moving || !await stop()) throw new Error('尚未确认云台停止，请稍后重试');
+}
+async function prepareCameraSetting(epoch) {
+  await quiesceForSettings();
+  // A poll begun before POST must finish before we start confirming that POST.
+  if (cameraOptionsRequest) await cameraOptionsRequest;
+  if (cameraOptions?.epoch !== epoch) throw new Error('相机连接已变化，请重新读取设置');
+}
+async function awaitCameraSetting(kind, epoch, before, target) {
+  const until = Date.now() + (kind === 'video' ? 30000 : 15000);
+  while (Date.now() < until) {
+    const data = await loadCameraOptions(true);
+    if (!data) throw new Error('无法读取相机设置结果，请刷新确认实际状态');
+    if (data.epoch !== epoch) throw new Error('相机已重新连接，请重新选择设置');
+    const video = kind === 'video', pending = video ? data.video.pending : data.control_pending;
+    const revision = video ? data.video.revision : data.control_revision;
+    if (!pending && revision !== before) {
+      const error = video ? data.video.error : data.control_error;
+      if (error && error !== 'ESP_OK') {
+        if (video) {
+          const retained = cameraModes().find(mode => mode.id === data.video.selected);
+          const reason = error === 'ESP_ERR_TIMEOUT' ? '切换超时，未收到所选模式的有效视频帧' : error === 'ESP_ERR_INVALID_SIZE' ? '所选模式的视频帧超过设备缓冲区' : '视频设置未确认';
+          throw new Error(`${reason}（${error}）。${retained ? `已恢复为 ${modeText(retained)}。` : '视频尚未恢复，请点击“恢复 USB 相机”。'}`);
+        }
+        throw new Error(`设置未确认，请刷新查看相机当前值（${error}）`);
+      }
+      if (video && data.video.selected !== target) throw new Error('视频未切换到所选模式，请检查设备实际状态');
+      if (!video) { const value = data.controls.find(control => control.id === target.id); if (!validControl(value)) throw new Error('设置未确认，请刷新查看相机当前值'); if (value.value !== target.value) throw new Error('相机当前回读值与请求不同，请刷新查看'); }
+      return data;
+    }
+    await new Promise(resolve => setTimeout(resolve,300));
+  }
+  throw new Error('相机仍未确认设置结果，请刷新检查；排队成功不代表已经生效');
+}
+async function applyCameraControl(id,value) {
+  const entry = settingRows.get(id), control = entry?.control;
+  if (settingsLocked() || !current?.camera?.connected || !writableControl(control) || !validControlValue(control,value)) return;
+  const epoch = cameraOptions.epoch, before = cameraOptions.control_revision;
+  settingsBusy = true; updateSettingsAvailability(); note('cameraSettingsMessage',`正在设置${settingLabels[id]}…`);
+  try {
+    await prepareCameraSetting(epoch);
+    await api('/api/camera/control',{method:'POST',body:{epoch,id,value}});
+    note('cameraSettingsMessage','设置已排队，等待相机回读确认…');
+    await awaitCameraSetting('control',epoch,before,{id,value});
+    note('cameraSettingsMessage',`${settingLabels[id]}已回读确认：${controlValueText(entry.control,value)}`);
+  } catch (error) { note('cameraSettingsMessage',error.message.startsWith('设置未确认') ? error.message : `设置未确认，请刷新查看相机当前值。${error.message}`,true); }
+  finally { entry.dirty = false; settingsBusy = false; settingsSignature = ''; if (cameraOptions) renderCameraOptions(cameraOptions); }
+}
+for (const id of ['videoCodec','videoOrientation','videoResolution','videoFps']) $(id).addEventListener('change',() => { videoDirty = true; renderVideoSelectors(); });
+$('recoverUsb').addEventListener('click',async () => {
+  if ($('recoverUsb').disabled) return;
+  release(); usbRecoveryRequest = true; clearPreview(); updateSettingsAvailability();
+  note('usbRecoveryMessage','正在重新连接 USB 相机…');
+  try {
+    const result = await (await api('/api/camera/recover',{method:'POST',headers:{'X-Focus-USB':'1'},timeout:16000})).json();
+    await loadStatus(); await loadCameraOptions(true);
+    const state = result.camera;
+    note('usbRecoveryMessage',state?.streaming ? '已收到相机视频帧，预览已恢复。' : state?.connected ? '相机控制已恢复，正在等待视频帧。' : 'USB 端口已重新启用，等待相机连接。');
+  } catch(error) { note('usbRecoveryMessage',`尚未确认恢复：${error.message}`,true); await loadStatus(); }
+  finally { usbRecoveryRequest = false; updateSettingsAvailability(); }
+});
+$('refreshCameraSettings').addEventListener('click',() => void loadCameraOptions(true));
+$('videoForm').addEventListener('submit',async event => {
+  event.preventDefault(); const target = selectedVideoMode();
+  if (settingsLocked() || !current?.camera?.connected || !target || target.id === cameraOptions?.video?.selected) return;
+  const epoch = cameraOptions.epoch, before = cameraOptions.video.revision;
+  settingsBusy = true; updateSettingsAvailability(); note('cameraSettingsMessage','正在停止云台并切换视频…');
+  try {
+    await prepareCameraSetting(epoch); clearPreview();
+    await api('/api/camera/video',{method:'POST',body:{epoch,mode:target.id}});
+    note('cameraSettingsMessage','视频设置已排队，等待相机确认；RTSP 客户端可能需要重连…');
+    await awaitCameraSetting('video',epoch,before,target.id);
+    note('cameraSettingsMessage',`视频设置已确认：${modeText(target)}${target.codec === 'H264' ? '。正在连接 H.264 预览。' : ''}`);
+    await loadStatus();
+  } catch (error) { note('cameraSettingsMessage',error.message,true); }
+  finally { videoDirty = false; settingsBusy = false; if (cameraOptions) renderCameraOptions(cameraOptions); if (previewEnabled) void preview(); }
+});
+function stopH264Preview() { window.FocusLivePreview?.detach($('h264PreviewVideo')); $('h264PreviewVideo').hidden=true; }
+function updateH264Preview() {
+  const camera=current?.camera;
+  if(!previewEnabled || document.hidden || camera?.settings_pending || settingsBusy || otaLocked() || usbRecoveryRequest || camera?.usb?.recovering || cameraOptions?.video?.pending) {
+    stopH264Preview();$('previewPlaceholder').hidden=false;$('previewPlaceholder').textContent=previewEnabled?'正在等待视频恢复…':'预览已暂停';return;
+  }
+  if(!window.FocusLivePreview){$('previewPlaceholder').textContent='正在加载 H.264 网页预览…';return;}
+  window.FocusLivePreview.attach($('h264PreviewVideo'),state=>{
+    if(state.state==='playing'){$('h264PreviewVideo').hidden=false;$('previewPlaceholder').hidden=true;$('frameInfo').textContent=`${state.width} × ${state.height} · H.264 实时预览`;note('previewMessage');}
+    else {$('h264PreviewVideo').hidden=true;$('previewPlaceholder').hidden=false;$('previewPlaceholder').textContent=state.message;}
+  });
+}
+window.addEventListener('focus-preview-ready',()=>{if(current)renderStatus(current);});
+async function preview() {
+  if(String(current?.camera?.codec||'').includes('264')){updateH264Preview();return;}
+  if (!previewEnabled || previewBusy || document.hidden || !current?.camera?.connected || settingsBusy || otaLocked() || cameraOptions?.video?.pending === true) return;
+  const codec = String(current.camera.codec || '').toLowerCase();
+  if (codec === '2' || codec.includes('264')) return;
+  previewBusy = true; const ticket = previewGeneration;
+  try {
+    const response = await api('/snapshot.jpg', {timeout: 3500});
+    const blob = await response.blob();
+    if (!previewEnabled || document.hidden || ticket !== previewGeneration) return;
+    if (blob.type !== 'image/jpeg') throw new Error('设备未提供 JPEG 图像');
+    const next = URL.createObjectURL(blob), previous = imageUrl; imageUrl = next;
+    $('previewImage').src = next; $('previewImage').hidden = false; $('previewPlaceholder').hidden = true;
+    if (previous) URL.revokeObjectURL(previous); note('previewMessage');
+  } catch (error) { note('previewMessage', error.message, true); }
+  finally { previewBusy = false; }
+}
+
+// Fullscreen applies to the image and its toolbar, so pause/exit remain usable.
+const previewViewport = $('previewViewport');
+let previewPageFullscreen = false, previewFullscreenBusy = false, previewWasFullscreen = false;
+function nativePreviewFullscreen() { return (document.fullscreenElement || document.webkitFullscreenElement) === previewViewport; }
+function previewFullscreenActive() { return previewPageFullscreen || nativePreviewFullscreen(); }
+function measurePreviewOffset() {
+  if (previewFullscreenActive()) return;
+  document.documentElement.style.setProperty('--preview-offset',`${Math.ceil($('previewPanel').getBoundingClientRect().height)+26}px`);
+}
+function syncPreviewFullscreen() {
+  const enabled = previewFullscreenActive();
+  $('fullscreenLabel').textContent = enabled ? '退出全屏' : '全屏';
+  $('fullscreenPreview').setAttribute('aria-label',enabled ? '退出全屏预览' : '全屏预览');
+  $('fullscreenPreview').setAttribute('aria-pressed',String(enabled));
+  $('fullscreenPreview').title = enabled ? '退出全屏预览' : '全屏预览';
+  $('fullscreenHint').hidden = !enabled;
+  $('fullscreenHint').textContent = previewPageFullscreen ? '页面全屏 · 按 Esc 或点击按钮退出' : '按 Esc 或点击右下角按钮退出';
+  $('previewPanel').classList.toggle('expanded-preview',enabled);
+  document.body.classList.toggle('preview-fullscreen-open',enabled);
+  if (previewWasFullscreen && !enabled) { $('fullscreenPreview').focus({preventScroll:true}); measurePreviewOffset(); }
+  previewWasFullscreen = enabled;
+}
+function pagePreviewFullscreen(enabled) {
+  previewPageFullscreen = enabled; previewViewport.classList.toggle('page-fullscreen',enabled); syncPreviewFullscreen();
+  if (enabled) $('fullscreenPreview').focus({preventScroll:true});
+}
+$('fullscreenPreview').addEventListener('click',async () => {
+  if (previewFullscreenBusy) return;
+  release(); // A direction held before entering fullscreen must never keep moving.
+  if (previewPageFullscreen) { pagePreviewFullscreen(false); return; }
+  previewFullscreenBusy = true;
+  try {
+    if (nativePreviewFullscreen()) {
+      const exit = document.exitFullscreen || document.webkitExitFullscreen;
+      if (exit) await exit.call(document);
+    } else {
+      const enter = previewViewport.requestFullscreen || previewViewport.webkitRequestFullscreen;
+      if (!enter) pagePreviewFullscreen(true);
+      else {
+        try { await enter.call(previewViewport); }
+        catch (_) { if (!document.hidden) pagePreviewFullscreen(true); }
+      }
+    }
+  } catch (_) { note('previewMessage','无法切换全屏，请使用浏览器的退出全屏功能。',true); }
+  finally { previewFullscreenBusy = false; syncPreviewFullscreen(); }
+});
+for (const name of ['fullscreenchange','webkitfullscreenchange']) document.addEventListener(name,() => { release(); syncPreviewFullscreen(); });
+previewViewport.addEventListener('keydown',event => {
+  if (!previewPageFullscreen) return;
+  if (event.key === 'Escape') { event.preventDefault(); pagePreviewFullscreen(false); }
+  else if (event.key === 'Tab') {
+    const buttons = [...previewViewport.querySelectorAll('button:not(:disabled)')];
+    const index = buttons.indexOf(document.activeElement), next = event.shiftKey ? (index <= 0 ? buttons.length-1 : index-1) : (index+1)%buttons.length;
+    if (buttons.length) { event.preventDefault(); buttons[next].focus(); }
+  }
+});
+if (typeof ResizeObserver === 'function') new ResizeObserver(measurePreviewOffset).observe($('previewPanel'));
+window.addEventListener('resize',measurePreviewOffset); measurePreviewOffset();
+
+$('togglePreview').addEventListener('click', () => { previewEnabled = !previewEnabled; $('togglePreview').textContent = previewEnabled ? '暂停预览' : '继续预览'; void preview(); });
+$('scanButton').addEventListener('click', async () => {
+  if(otaLocked() || deviceBusy)return;
+  wifiScanBusy = true;updateDeviceAvailability();
+  $('scanButton').disabled = true; note('networkMessage', '正在扫描附近网络…');
+  try {
+    const data = await (await api('/api/wifi/scan', {timeout: 15000})).json();
+    $('wifiNetworks').replaceChildren(); const seen = new Set();
+    for (const network of data.networks || []) { if (!network.ssid || seen.has(network.ssid)) continue; seen.add(network.ssid); const option = document.createElement('option'); option.value = network.ssid; option.label = `${network.rssi} dBm · ${network.secure ? '加密' : '开放'}`; $('wifiNetworks').appendChild(option); }
+    note('networkMessage', `找到 ${seen.size} 个网络，请选择或手动输入名称。`); $('wifiSsid').focus();
+  } catch (error) { note('networkMessage', error.message, true); }
+  finally { wifiScanBusy = false;updateDeviceAvailability(); }
+});
+$('wifiForm').addEventListener('submit', async event => {
+  event.preventDefault(); const ssid = $('wifiSsid').value, password = $('wifiPassword').value;
+  if(otaLocked() || deviceBusy || wifiConfigBusy)return;
+  if (new TextEncoder().encode(ssid).length > 32 || !ssid) { note('networkMessage', 'Wi-Fi 名称须为 1–32 字节，中文字符通常占 3 字节。', true); return; }
+  if (password.length && (new TextEncoder().encode(password).length < 8 || new TextEncoder().encode(password).length > 63)) { note('networkMessage', '加密网络密码须为 8–63 字节。', true); return; }
+  wifiConfigBusy = true;updateDeviceAvailability();note('networkMessage', '正在保存网络设置…');
+  try { await api('/api/wifi', {method: 'POST', body: {ssid, password}}); $('wifiPassword').value = ''; note('networkMessage', '设置已保存，正在连接。设备热点会继续保留。'); await loadStatus(); }
+  catch (error) { note('networkMessage', error.message, true); }
+  finally { wifiConfigBusy = false;updateDeviceAvailability(); }
+});
+function textValue(id,value,fallback='未提供') { $(id).textContent = typeof value === 'string' && value ? value : fallback; }
+function formatBytes(value) { return Number.isFinite(value) && value >= 0 ? value >= 1048576 ? `${(value/1048576).toFixed(2)} MiB` : value >= 1024 ? `${(value/1024).toFixed(1)} KiB` : `${value} B` : '未知'; }
+function renderDeviceFacts() {
+  const network=current?.network || {},camera=current?.camera || {},time=deviceInfo?.time,ntp=deviceInfo?.ntp;
+  textValue('deviceVersion',otaInfo?.version);textValue('deviceProfile',otaInfo?.profile);
+  textValue('deviceLanIp',network.sta_connected ? network.sta_ip : '', '未连接');textValue('deviceApIp',network.ap_ip);
+  const ports={'p4-usbc-fs-gpio24-25':'P4 板载 USB-C（全速）','p4-hs-dedicated':'P4 独立高速接口','s3-fs-gpio19-20':'S3 原生 USB（全速）'};
+  textValue('deviceUsbHost',ports[camera.usb_host_port] || camera.usb_host_port);
+  $('devicePositionFeedback').textContent = camera.position_feedback === true ? '设备已报告，精度未在此确认' : '未提供';
+  $('devicePartitions').textContent = otaInfo ? `${otaInfo.running_partition || '未提供'} / ${otaInfo.boot_partition || '未提供'}` : '未提供';
+  $('deviceBootCheck').textContent = otaInfo?.boot_pending_verify === true ? '新固件正在自检' : otaInfo?.boot_checked === true ? '启动检查通过' : otaInfo ? '等待启动检查' : '未提供';
+  $('deviceUtc').textContent = time?.clock_set === true && typeof time.utc === 'string' ? time.utc : time ? '时钟尚未校准' : '未提供';
+  $('deviceNtpState').textContent = !ntp ? '未提供' : !ntp.enabled ? '已关闭' : ntp.synced ? '已同步' : ntp.running ? '正在同步，尚未确认' : '已启用，等待网络或服务就绪';
+  $('deviceInfoState').textContent = otaRebooting ? '正在等待设备重启并完成自检…' : deviceSupported === true || otaSupported === true ? '以下为设备最近一次返回的信息' : deviceSupported === false && otaSupported === false ? '此固件未提供设备管理信息，可升级后使用。' : '正在读取设备信息…';
+  $('deviceOnvifAddress').textContent = `ONVIF Device：${location.origin}/onvif/device_service`;
+  $('deviceRtspAddress').textContent = `RTSP（TCP）：rtsp://${location.hostname}:8554/live`;
+}
+function canUploadFirmware() {
+  return otaSupported === true && otaInfo?.available === true && otaInfo.boot_checked === true && otaInfo.boot_pending_verify === false && !otaInfo.busy && !otaInfo.reboot_required && !otaUploading && !otaRebooting && !deviceBusy && !settingsBusy && !wifiConfigBusy && !wifiScanBusy && !cameraOptions?.video?.pending && !cameraOptions?.control_pending;
+}
+function updateDeviceAvailability() {
+  const networkLocked=otaLocked() || deviceBusy;
+  $('scanButton').disabled=networkLocked || wifiScanBusy;$('wifiButton').disabled=networkLocked || wifiConfigBusy;
+  $('wifiSsid').disabled=$('wifiPassword').disabled=networkLocked || wifiConfigBusy;
+  const canEdit=deviceSupported === true && !settingsLocked() && !wifiConfigBusy && !wifiScanBusy;
+  for(const id of ['deviceHostname','ntpEnabled','ntpServer','saveHostname','saveNtp'])$(id).disabled=!canEdit;
+  const canUpload=canUploadFirmware();$('firmwareFile').disabled=!canUpload;$('uploadFirmware').disabled=!canUpload || !$('firmwareFile').files?.length;
+  $('cancelFirmwareUpload').disabled=!otaUploading || !otaXhr;
+  const ready=otaInfo?.state === 'ready' && otaInfo.reboot_required === true;
+  $('rebootDevice').disabled=otaSupported !== true || otaUploading || otaRebooting || deviceBusy || settingsBusy || wifiConfigBusy || wifiScanBusy || otaInfo?.boot_pending_verify !== false || otaInfo?.boot_checked !== true || otaInfo?.busy === true && !ready;
+  $('rebootDevice').textContent=ready ? '重启并应用固件' : '重启设备';
+  $('refreshDeviceInfo').disabled=otaStatusRequest !== null || deviceStatusRequest !== null;
+}
+function renderOtaStatus(data) {
+  otaInfo=data;otaSupported=true;
+  const labels={idle:'空闲',preparing:'准备更新',receiving:'接收固件',verifying:'校验固件',ready:'已校验，等待重启',failed:'更新失败',rebooting:'准备重启'};
+  const progress=Number.isFinite(data.progress) ? Math.max(0,Math.min(100,data.progress)) : 0;
+  $('otaDeviceProgress').value=progress;
+  $('otaDeviceLabel').textContent=`设备更新状态：${labels[data.state] || '未知状态'}${data.total ? ` · ${formatBytes(data.received)} / ${formatBytes(data.total)} · ${Math.round(progress)}%` : ''}${data.error ? ' · '+data.error : ''}`;
+  $('otaAvailability').textContent=!data.available ? '此固件或分区尚不支持在线更新，需要先通过 USB 安装带 OTA 的版本。' : data.boot_pending_verify || data.boot_checked !== true ? '设备正在完成启动检查，确认通过后可上传固件。' : data.reboot_required ? `候选固件 ${data.candidate_version || '版本未提供'} 已校验，重启后再确认是否成功运行。` : `可在线更新 · 板型 ${data.profile || '未提供'}${data.max_image_bytes ? ' · 应用固件上限 '+formatBytes(data.max_image_bytes) : ''}`;
+  renderDeviceFacts();updateSettingsAvailability();
+}
+async function loadOta(force=false) {
+  if(otaSupported === false && !force || otaRebooting && !force || document.hidden && !otaUploading && !otaRebooting)return null;
+  if(otaStatusRequest)return otaStatusRequest;
+  otaStatusRequest=(async()=>{
+    try {
+      const data=await(await api('/api/ota',{timeout:4000})).json();
+      if(typeof data.available!=='boolean' || typeof data.profile!=='string' || typeof data.state!=='string')throw new Error('设备返回了无效的更新状态');
+      renderOtaStatus(data);return data;
+    }catch(error){
+      if(error.status===404 || error.status===405){otaSupported=false;otaInfo=null;$('otaAvailability').textContent='此固件尚未提供在线更新，需要先通过 USB 安装带 OTA 的版本。';}
+      else if(!otaRebooting && !otaUploading)note('otaMessage','无法读取更新状态：'+error.message,true);
+      return null;
+    }finally{otaStatusRequest=null;renderDeviceFacts();updateSettingsAvailability();}
+  })();updateDeviceAvailability();return otaStatusRequest;
+}
+async function loadDevice(force=false) {
+  if(deviceSupported === false && !force || deviceBusy && !force || document.hidden && !force)return null;
+  if(deviceStatusRequest)return deviceStatusRequest;
+  deviceStatusRequest=(async()=>{
+    try {
+      const data=await(await api('/api/device')).json();
+      if(typeof data.hostname!=='string' || !data.ntp || !data.time)throw new Error('设备返回了无效的管理信息');
+      deviceInfo=data;deviceSupported=true;
+      if(!hostnameDirty)$('deviceHostname').value=data.hostname;
+      if(!ntpDirty){$('ntpEnabled').checked=data.ntp.enabled===true;$('ntpServer').value=typeof data.ntp.server==='string' ? data.ntp.server : '';}
+      renderDeviceFacts();return data;
+    }catch(error){
+      if(error.status===404 || error.status===405){deviceSupported=false;deviceInfo=null;}
+      else if(!otaRebooting)note('deviceSettingsMessage','无法读取设备设置：'+error.message,true);
+      return null;
+    }finally{deviceStatusRequest=null;renderDeviceFacts();updateDeviceAvailability();}
+  })();updateDeviceAvailability();return deviceStatusRequest;
+}
+function hostnameValid(value,max=32){return typeof value==='string' && value.length<=max && /^[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?$/.test(value);}
+function ntpServerValid(value){
+  if(!value || value.length>253 || !/^[A-Za-z0-9.-]+$/.test(value))return false;
+  if(/^[0-9.]+$/.test(value)){const parts=value.split('.');return parts.length===4 && parts.every(part=>/^\d{1,3}$/.test(part)&&Number(part)<=255);}
+  return value.split('.').every(label=>hostnameValid(label,63));
+}
+$('deviceHostname').addEventListener('input',()=>{hostnameDirty=true;});
+for(const id of ['ntpEnabled','ntpServer'])$(id).addEventListener(id==='ntpEnabled' ? 'change' : 'input',()=>{ntpDirty=true;});
+async function saveDeviceSetting(kind,body){
+  if(deviceSupported!==true || settingsLocked() || wifiConfigBusy || wifiScanBusy)return;
+  deviceBusy=true;updateSettingsAvailability();note('deviceSettingsMessage','正在保存设备设置…');
+  try{
+    if(deviceStatusRequest)await deviceStatusRequest;
+    await api('/api/device/'+kind,{method:'POST',body});
+    const result=await loadDevice(true);
+    if(!result || result.settings_persisted!==true || kind==='hostname' && result.hostname.toLowerCase()!==body.hostname.toLowerCase() || kind==='ntp' && (result.ntp.enabled!==body.enabled || result.ntp.server!==body.server))throw new Error('保存结果未确认，请刷新查看设备当前设置');
+    if(kind==='hostname'){hostnameDirty=false;$('deviceHostname').value=result.hostname;}
+    else{ntpDirty=false;$('ntpEnabled').checked=result.ntp.enabled;$('ntpServer').value=result.ntp.server;}
+    note('deviceSettingsMessage',kind==='hostname' ? '设备名称已回读确认。' : result.ntp.enabled ? '时间同步设置已保存，是否校时成功请查看 NTP 状态。' : 'NTP 已关闭，服务器地址已保留。');
+  }catch(error){note('deviceSettingsMessage','设置未确认：'+error.message,true);}
+  finally{deviceBusy=false;updateSettingsAvailability();}
+}
+$('hostnameForm').addEventListener('submit',event=>{event.preventDefault();const hostname=$('deviceHostname').value.trim();if(!hostnameValid(hostname)){note('deviceSettingsMessage','设备名称须为 1–32 个字母、数字或连字符，首尾为字母或数字。',true);return;}void saveDeviceSetting('hostname',{hostname});});
+$('ntpForm').addEventListener('submit',event=>{event.preventDefault();const server=$('ntpServer').value.trim();if(!ntpServerValid(server)){note('deviceSettingsMessage','NTP 服务器须为域名或 IPv4 地址，不能带网址前缀、端口、空白或留空。',true);return;}void saveDeviceSetting('ntp',{enabled:$('ntpEnabled').checked,server});});
+$('refreshDeviceInfo').addEventListener('click',()=>{void loadOta(true);void loadDevice(true);});
+async function quiesceForUpdate(){
+  release();const until=Date.now()+3000;
+  while(moving && Date.now()<until)await new Promise(resolve=>setTimeout(resolve,25));
+  if(moving || current?.camera?.control_ready === true && !await stop())throw new Error('尚未确认云台停止，请稍后重试');
+}
+async function validateFirmwareFile(file,status){
+  if(!file || !/\.bin$/i.test(file.name))throw new Error('请选择应用固件 .bin 文件，不上传 ZIP 或其他文件');
+  if(file.size<288)throw new Error('文件过小，不是完整的应用固件');
+  if(Number.isSafeInteger(status.max_image_bytes) && file.size>status.max_image_bytes)throw new Error('固件超过本设备允许的大小（'+formatBytes(status.max_image_bytes)+'）');
+  const header=new Uint8Array(await file.slice(0,288).arrayBuffer());
+  if(header[0]!==0xe9 || header[1]<1 || header[1]>16 || new DataView(header.buffer).getUint32(32,true)!==0xabcd5432)throw new Error('请选择应用固件 kandao_bridge.bin，不使用 bootloader、合并固件或整片备份');
+}
+function sendFirmware(file){
+  return new Promise((resolve,reject)=>{
+    const xhr=new XMLHttpRequest();otaXhr=xhr;let finished=false;
+    const finish=(callback,value)=>{if(finished)return;finished=true;otaXhr=null;updateDeviceAvailability();callback(value);};
+    xhr.open('POST','/api/ota');xhr.timeout=180000;xhr.setRequestHeader('Content-Type','application/octet-stream');xhr.setRequestHeader('X-Focus-OTA','1');
+    xhr.upload.onprogress=event=>{if(event.lengthComputable && event.total>0){const value=Math.min(100,event.loaded*100/event.total);$('otaUploadProgress').value=value;$('otaUploadLabel').textContent=value>=100 ? '发送到设备：100% · 等待设备校验，不代表更新完成' : `发送到设备：${Math.round(value)}% · ${formatBytes(event.loaded)} / ${formatBytes(event.total)}`;}};
+    xhr.onload=()=>{let data=null;try{data=JSON.parse(xhr.responseText);}catch(_){}if(xhr.status>=200&&xhr.status<300&&data?.ok===true)finish(resolve,data);else finish(reject,new Error(data?.error || `固件上传失败（HTTP ${xhr.status || '未知'}）`));};
+    xhr.onerror=()=>finish(reject,new Error('上传连接中断，请刷新设备更新状态后再试'));
+    xhr.ontimeout=()=>finish(reject,new Error('上传超时，请刷新确认设备更新状态'));
+    xhr.onabort=()=>{const error=new Error('上传已取消，请刷新确认设备状态');error.cancelled=true;finish(reject,error);};
+    xhr.send(file);updateDeviceAvailability();
+  });
+}
+async function waitForDeviceBoot(expected){
+  await new Promise(resolve=>setTimeout(resolve,1100));
+  const until=Date.now()+90000;
+  while(Date.now()<until){
+    const state=await loadOta(true);
+    if(state && state.state!=='rebooting'){
+      if(state.boot_pending_verify!==false || state.boot_checked!==true)note('otaMessage','设备已重新连接，正在等待启动自检…');
+      else{
+        if(state.profile!==expected.profile)throw new Error('重连设备的板型与更新前不同，请核对访问地址');
+        if(state.running_partition!==expected.partition || expected.version && state.version!==expected.version)throw new Error('设备已返回，但当前运行的不是所选固件，请核对版本与分区');
+        if(state.reboot_required || state.busy)throw new Error('设备仍报告更新未完成，请刷新确认状态');
+        return state;
+      }
+    }
+    await new Promise(resolve=>setTimeout(resolve,1500));
+  }
+  throw new Error('尚未确认设备重新连接并通过自检，请连接设备热点或刷新当前地址后查看状态');
+}
+async function rebootWithVerification(expected,fromUpload=false){
+  if(otaRebooting || !fromUpload && (otaUploading || deviceBusy || settingsBusy || wifiConfigBusy || wifiScanBusy))return;
+  const previous=otaInfo;
+  if(!previous || previous.boot_checked!==true || previous.boot_pending_verify!==false)throw new Error('设备尚未通过当前启动检查，暂不能请求重启');
+  const target=expected || {profile:previous.profile,partition:previous.boot_partition,version:previous.candidate_version || previous.version};
+  otaRebooting=true;updateSettingsAvailability();clearPreview();
+  try{
+    if(otaStatusRequest)await otaStatusRequest;
+    if(previous.state!=='ready' || previous.reboot_required!==true)await quiesceForUpdate();
+    await api('/api/reboot',{method:'POST',headers:{'X-Focus-OTA':'1'},timeout:5000});
+    note('otaMessage','已请求重启，等待设备重新连接并完成自检…');
+    const state=await waitForDeviceBoot(target);
+    if(fromUpload || previous.reboot_required)$('otaUploadLabel').textContent='发送到设备：100% · 新固件已通过启动确认';
+    note('otaMessage',fromUpload || previous.reboot_required ? `更新已确认：${state.version} · ${state.running_partition} · 启动检查通过` : '设备已重新连接，启动检查通过。');
+    await loadStatus();await loadDevice(true);
+  }finally{otaRebooting=false;renderDeviceFacts();updateSettingsAvailability();}
+}
+$('firmwareFile').addEventListener('change',()=>{const file=$('firmwareFile').files?.[0];$('otaUploadProgress').value=0;$('otaUploadLabel').textContent='发送到设备：尚未开始';$('firmwareFileInfo').textContent=file ? `${file.name} · ${formatBytes(file.size)} · 需匹配板型 ${otaInfo?.profile || '未提供'}` : '请选择与本设备板型一致的应用固件，不上传 ZIP、bootloader 或整片备份。';note('otaMessage');updateDeviceAvailability();});
+$('otaForm').addEventListener('submit',async event=>{
+  event.preventDefault();if(!canUploadFirmware())return;
+  const file=$('firmwareFile').files?.[0];otaUploading=true;otaCancelled=false;updateSettingsAvailability();let started=false;
+  try{
+    note('otaMessage','正在检查固件文件并停止云台…');await quiesceForUpdate();
+    const status=await loadOta(true);
+    if(!status || !status.available || status.busy || status.reboot_required || status.boot_checked!==true || status.boot_pending_verify)throw new Error('设备当前不能接收更新，请刷新查看状态');
+    await validateFirmwareFile(file,status);
+    note('otaMessage','正在发送固件；完成后还需设备校验与重启自检。');started=true;
+    const result=await sendFirmware(file);
+    if(otaCancelled)throw new Error('上传已取消，请刷新确认设备更新状态');
+    renderOtaStatus(result);
+    if(result.state!=='ready' || result.reboot_required!==true || !result.candidate_version || !result.boot_partition)throw new Error('设备尚未确认固件校验完成，请刷新查看状态');
+    $('otaUploadProgress').value=100;$('otaUploadLabel').textContent='发送到设备：100% · 已由设备校验，正在请求重启';
+    await rebootWithVerification({profile:result.profile,partition:result.boot_partition,version:result.candidate_version},true);
+  }catch(error){if(started)$('otaUploadLabel').textContent='传输已结束 · 更新结果未确认，请查看设备状态';note('otaMessage',`${started ? '更新未确认' : '文件未上传'}：${error.message}`,true);if(started)await loadOta(true);}
+  finally{otaUploading=false;otaXhr=null;updateSettingsAvailability();}
+});
+$('cancelFirmwareUpload').addEventListener('click',()=>{if(otaXhr){otaCancelled=true;otaXhr.abort();}});
+$('rebootDevice').addEventListener('click',()=>{void rebootWithVerification().catch(error=>note('otaMessage','重启未确认：'+error.message,true));});
+window.addEventListener('blur', release); window.addEventListener('pagehide', release); document.addEventListener('visibilitychange', () => { if (document.hidden) release(); else void loadStatus(); });
+void loadStatus().then(preview); void loadCameraOptions();void loadOta();void loadDevice();
+setInterval(pump, 180); setInterval(loadStatus, 2500); setInterval(preview, 500); setInterval(loadCameraOptions,3000);setInterval(loadOta,1500);setInterval(loadDevice,10000);
+</script>
+<script src="/onvif_client.js" defer></script>
+<script src="/focus_preview.js" defer></script>
+</body>
+</html>

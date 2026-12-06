@@ -1,0 +1,55 @@
+menu "Kandao network camera"
+config KANDAO_P4_USBC_FS
+    bool "Stamp P4 onboard USB-C Full-Speed Host (GPIO24/25)"
+    depends on IDF_TARGET_ESP32P4
+    default n
+    help
+        Selects USB controller1 and routes its internal PHY to GPIO24/25
+        using volatile software registers, without programming eFuse.
+        Requires UART console with no USB Serial/JTAG secondary console.
+        USB-C power/CC is not changed; use adequate external camera power.
+
+config KANDAO_BOARD_STAMP_S3BAT
+    bool "M5Stack Stamp-S3Bat / Stamp-S3Bat DIP"
+    depends on IDF_TARGET_ESP32S3
+    default n
+    help
+        ESP32-S3-PICO-1-N8R8 with M5PM1 at SDA48/SCL47, address 0x6e.
+        Boot reads PMIC identity and power source; no power/charge/boost writes.
+        Use an externally powered USB Host adapter for Kandao Focus (5V/1A).
+
+config KANDAO_PROBE_PARAMETERS
+    bool "Probe standard camera image controls (experimental on Focus)"
+    default n
+    help
+        Leave disabled for the verified video/PTZ compatibility path.
+        Focus image-control GET_INFO probing caused an actual EP0 timeout.
+        Enable only for targeted testing after video is known to work.
+
+config KANDAO_WIDTH
+    int "USB video width"
+    default 640 if IDF_TARGET_ESP32S3
+    default 1280
+config KANDAO_HEIGHT
+    int "USB video height"
+    default 360 if IDF_TARGET_ESP32S3
+    default 720
+config KANDAO_FPS
+    int "USB video frames per second"
+    range 1 30
+    default 10
+config KANDAO_H264
+    bool "Request H264 instead of MJPEG"
+    default n
+config KANDAO_VBUS_GPIO
+    int "External VBUS switch GPIO (-1: externally powered)"
+    range -1 54
+    default -1
+config KANDAO_VBUS_ACTIVE_HIGH
+    bool "VBUS switch active high"
+    default y
+config KANDAO_MAX_FRAME
+    int "Maximum compressed frame bytes"
+    range 65536 4194304
+    default 1048576
+endmenu

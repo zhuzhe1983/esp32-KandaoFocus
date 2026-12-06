@@ -1,0 +1,12 @@
+dependencies:
+  idf: ">=6.1"
+  espressif/usb_host_uvc: "==2.6.1"
+  espressif/cjson: "==1.7.19~2"
+  espressif/esp_hosted:
+    version: "==2.12.12"
+    rules:
+      - if: "target == esp32p4"
+  espressif/esp_wifi_remote:
+    version: "==1.6.4"
+    rules:
+      - if: "target == esp32p4"

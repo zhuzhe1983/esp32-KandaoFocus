@@ -1,0 +1,12 @@
+{
+  "abi": 1,
+  "sha256": "1d7d986ddd1923e968064bd6251546bb78d9ec406413c7852b203470f56464a9",
+  "sources": {
+    "web/onvif-client/Cargo.toml": "5cbeb23c8addb5effd3e0279113e45d3a467ee95357c3eb0663e8f482b8680da",
+    "web/onvif-client/Cargo.lock": "160783dbacd5bef27c65897cffcf2e63761247b5571151638381d58825785e7e",
+    "web/onvif-client/src/lib.rs": "0af1a80959afa815f9e381351dff04dd8ce8f779ebef70281cf16514a4d2ed5d",
+    "web/onvif-client/src/media.rs": "ba4f16d0988c6006e9f6ceb76ba9b844e01a9e68d2535fba232596fbfcc9aa23",
+    "web/onvif_client.js": "94ba84cb6299dfd4f29626e368b32c8c3194aa022d275349f6270e754bd60ce3",
+    "web/focus_preview.js": "e43af56bccaeb8743a7c687ed4c992248552510d442b094f0ad0d48b2b144ef6"
+  }
+}

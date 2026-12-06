@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.16)
+set(KANDAO_PROFILES stamp_p4 stamp_p4_rev3 stamp_p4_usbc esp32s3 stamp_s3bat esp32s31)
+if(NOT KANDAO_BOARD_PROFILE IN_LIST KANDAO_PROFILES)
+    message(FATAL_ERROR "Use tools/build.py with an explicit Kandao board profile")
+endif()
+set(PROJECT_VER "0.2.15+${KANDAO_BOARD_PROFILE}")
+include($ENV{IDF_PATH}/tools/cmake/project.cmake)
+project(kandao_bridge)
